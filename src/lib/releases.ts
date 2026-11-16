@@ -89,7 +89,90 @@ export function compareSemver(a?: string | null, b?: string | null): number {
   return 0
 }
 
-const VERIFIED_V034_CHECKSUMS: Record<string, string> = {
+const VERIFIED_V036_CHECKSUMS: Record<string, string> = {
+  'Selah-Portable-0.3.6-x64.exe': 'b25d639e0cc3c71208fd7f51fa00d56c10916e68a296a9e2c8cdc40c7fd215cc',
+  'Selah-Setup-0.3.6-x64.exe': '387dd2dc0b477b6d4ef8b66fefddd2c522295b36bad1bae94fcb2289b9363101',
+  'Selah-0.3.6-arm64.dmg': '0930ab57f029e63bf43efeaf3a94c42791d43dae6652374fba5117a4684cb899',
+  'Selah-0.3.6-x64.dmg': '09bc2f960d55cb55e04b29ec0ff43d3e2d3c9339e9ea5960e727c09f1f4fa5ed',
+  'Selah-0.3.6-arm64.zip': '6734be68519ef11f140b5637c648e7e7e2a7a4e93f28b8f1a26188b381898801',
+  'Selah-0.3.6-x64.zip': 'c40ef4fe86b07b822e570640c7e4a04856d1871d49d77eb490776964327f0641',
+  'selah-0.3.6-x86_64.AppImage': '79820ba23245ba9953125ef85b7134b99d5403995219f233fc5aaf948dcacd74',
+  'selah-0.3.6-amd64.deb': '4b3655d2b6e3e014c2153fae80364858fdadce40b3a639d42ad749de33dbf441',
+  'selah-0.3.6-x86_64.rpm': '52a838841c1a626858d8be717a30c231a580bcf729b0fb86b20f4a46b044ba81'
+}
+
+const VERIFIED_V036_RAW: GitHubApiRelease = {
+  tag_name: 'v0.3.6',
+  name: 'Selah 0.3.6 — Selah Moments & Unified Schedules',
+  published_at: '2026-11-16T16:00:00Z',
+  html_url: 'https://github.com/Kaliza-e/Selah/releases/tag/v0.3.6',
+  body: 'Introducing Selah Moments: Words for the Soul across 9 encouraging categories, Weekly Reflections with intentional prompts & history, My Little Reminders, and polished schedules layout.',
+  prerelease: false,
+  assets: [
+    {
+      id: 735258601,
+      name: 'Selah-Setup-0.3.6-x64.exe',
+      size: 105108480,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/Selah-Setup-0.3.6-x64.exe'
+    },
+    {
+      id: 735258602,
+      name: 'Selah-Portable-0.3.6-x64.exe',
+      size: 104780143,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/Selah-Portable-0.3.6-x64.exe'
+    },
+    {
+      id: 735258603,
+      name: 'Selah-0.3.6-arm64.dmg',
+      size: 132970943,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/Selah-0.3.6-arm64.dmg'
+    },
+    {
+      id: 735258604,
+      name: 'Selah-0.3.6-x64.dmg',
+      size: 137554576,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/Selah-0.3.6-x64.dmg'
+    },
+    {
+      id: 735258605,
+      name: 'Selah-0.3.6-arm64.zip',
+      size: 127978629,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/Selah-0.3.6-arm64.zip'
+    },
+    {
+      id: 735258606,
+      name: 'Selah-0.3.6-x64.zip',
+      size: 132605824,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/Selah-0.3.6-x64.zip'
+    },
+    {
+      id: 735258607,
+      name: 'selah-0.3.6-x86_64.AppImage',
+      size: 143231752,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/selah-0.3.6-x86_64.AppImage'
+    },
+    {
+      id: 735258608,
+      name: 'selah-0.3.6-amd64.deb',
+      size: 88521528,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/selah-0.3.6-amd64.deb'
+    },
+    {
+      id: 735258609,
+      name: 'selah-0.3.6-x86_64.rpm',
+      size: 88318317,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/selah-0.3.6-x86_64.rpm'
+    },
+    {
+      id: 735258610,
+      name: 'SHA256SUMS.txt',
+      size: 806,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/SHA256SUMS.txt'
+    }
+  ]
+}
+
+export const VERIFIED_V034_CHECKSUMS: Record<string, string> = {
   'Selah-Portable-0.3.4-x64.exe': 'b25d639e0cc3c71208fd7f51fa00d56c10916e68a296a9e2c8cdc40c7fd215cc',
   'Selah-Setup-0.3.4-x64.exe': '387dd2dc0b477b6d4ef8b66fefddd2c522295b36bad1bae94fcb2289b9363101',
   'Selah-0.3.4-arm64.dmg': '0930ab57f029e63bf43efeaf3a94c42791d43dae6652374fba5117a4684cb899',
@@ -101,7 +184,7 @@ const VERIFIED_V034_CHECKSUMS: Record<string, string> = {
   'selah-0.3.4-x86_64.rpm': '52a838841c1a626858d8be717a30c231a580bcf729b0fb86b20f4a46b044ba81'
 }
 
-const VERIFIED_V034_RAW: GitHubApiRelease = {
+export const VERIFIED_V034_RAW: GitHubApiRelease = {
   tag_name: 'v0.3.4',
   name: 'Selah 0.3.4 — Selah Moments',
   published_at: '2026-11-16T12:00:00Z',
@@ -458,11 +541,19 @@ export function transformReleasePayload(
 }
 
 export const BASELINE_RELEASE: ReleaseSummary = transformReleasePayload(
-  VERIFIED_V034_RAW,
-  VERIFIED_V034_CHECKSUMS
+  VERIFIED_V036_RAW,
+  VERIFIED_V036_CHECKSUMS
 )
 
 export const BASELINE_HISTORY: PastReleaseItem[] = [
+  {
+    tagName: 'v0.3.6',
+    name: 'Selah 0.3.6 — Selah Moments & Unified Schedules',
+    publishedAt: '2026-11-16T16:00:00Z',
+    htmlUrl: `${GITHUB_RELEASES_URL}/tag/v0.3.6`,
+    assetCount: 9,
+    prerelease: false
+  },
   {
     tagName: 'v0.3.4',
     name: 'Selah 0.3.4 — Selah Moments',
@@ -527,13 +618,23 @@ export async function fetchReleasesData(
       if (!res.ok) throw new Error(`GitHub Releases API returned status ${res.status}`)
       return (await res.json()) as GitHubApiRelease[]
     }),
-    fetch(RELEASE_MANIFEST_URL, {
+    fetch('/release-manifest.json', {
       signal: options?.signal,
       cache: 'no-store'
-    }).then(async res => {
-      if (!res.ok) throw new Error(`Release manifest returned status ${res.status}`)
-      return (await res.json()) as GitHubApiRelease
     })
+      .then(async res => {
+        if (!res.ok) throw new Error(`Local manifest returned ${res.status}`)
+        return (await res.json()) as GitHubApiRelease
+      })
+      .catch(() =>
+        fetch(RELEASE_MANIFEST_URL, {
+          signal: options?.signal,
+          cache: 'no-store'
+        }).then(async res => {
+          if (!res.ok) throw new Error(`Release manifest returned status ${res.status}`)
+          return (await res.json()) as GitHubApiRelease
+        })
+      )
   ])
 
   const rawList = apiResult.status === 'fulfilled' && Array.isArray(apiResult.value) ? apiResult.value : []
