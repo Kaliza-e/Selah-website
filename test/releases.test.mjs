@@ -167,7 +167,7 @@ test('transformReleasePayload organizes assets by OS and pickPrimaryAssetForOS r
 })
 
 test('BASELINE_RELEASE provides direct binary download URLs and SHA-256 hashes for Windows, macOS, and Linux', () => {
-  assert.equal(BASELINE_RELEASE.tagName, 'v0.3.2')
+  assert.equal(BASELINE_RELEASE.tagName, 'v0.3.4')
   assert.equal(BASELINE_RELEASE.assetsByOS.windows.length, 2)
   assert.equal(BASELINE_RELEASE.assetsByOS.macos.length, 4)
   assert.equal(BASELINE_RELEASE.assetsByOS.linux.length, 3)

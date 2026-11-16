@@ -13,6 +13,7 @@ import {
   Download,
   ExternalLink,
   FileText,
+  Heart,
   History,
   Info,
   Lock,
@@ -22,7 +23,7 @@ import {
   Repeat,
   ShieldAlert,
   ShieldCheck,
-  Sliders,
+  Sparkles,
   Terminal,
   Timer,
   X
@@ -112,53 +113,57 @@ const OS_META: Record<
 const PROCESS_FEATURES = [
   {
     step: '01',
+    icon: Sparkles,
+    title: 'Selah Moments & Reflections',
+    description:
+      'A gentle space to pause: Words for the Soul across 9 encouraging categories, weekly intentional reflection prompts, and private personal reminders.'
+  },
+  {
+    step: '02',
     icon: FileText,
     title: 'Flexible Schedule Ingestion',
     description:
       'Import PDF academic calendars, scanned timetables with local OCR, DOCX outlines, Excel sheets, CSVs, and ICS feeds into one chronological view.'
   },
   {
-    step: '02',
+    step: '03',
     icon: Timer,
     title: 'Focus & Pomodoro Companion',
     description:
       'Run customizable focus and break blocks with a gentle chime, header countdown pill, and automatic time tracking per task.'
   },
   {
-    step: '03',
+    step: '04',
     icon: Repeat,
     title: 'Recurring Tasks & Subtasks',
     description:
       'Set daily, weekday, weekly, or monthly habits with nested checklists and one-click overdue task rollover.'
-  },
-  {
-    step: '04',
-    icon: Terminal,
-    title: 'Command Palette & Tray Capture',
-    description:
-      'Press Ctrl+K to jump anywhere or Ctrl+Shift+Space globally to capture a task without breaking focus.'
   }
 ]
 
 const SECONDARY_FEATURES = [
   {
+    icon: Heart,
+    title: 'Encouraging & Intentional',
+    description:
+      'Designed to remind you that your worth is not measured by your productivity. Sometimes, the most productive thing you can do is pause.'
+  },
+  {
     icon: ShieldCheck,
     title: 'Local-First & Private',
     description:
-      'Your timetable, tasks, and notes live locally in SQLite on your device with optional PIN lock and AES-256 encrypted backups.'
-  },
-  {
-    icon: Sliders,
-    title: 'Adaptive Theme & Scale',
-    description:
-      'Switch smoothly between dark, light, and system appearance, pick custom accent colors, and scale the workspace from 360px to 4K.'
+      'Your timetable, tasks, reflections, and reminders live 100% locally in SQLite on your device with optional PIN lock and zero telemetry.'
   }
 ]
 
 const FAQS = [
   {
-    q: 'Does Selah send my schedules or notes to any cloud server?',
-    a: 'No. Everything is stored locally on your device inside an isolated SQLite database. Document parsing and Tesseract OCR execute locally in the desktop app.'
+    q: 'What is Selah Moments in v0.3.4?',
+    a: 'Selah Moments is a dedicated space to pause, reflect, and grow. It includes Words for the Soul (curated original reflections and Scripture across 9 categories), Weekly Reflections with prompt categories, and My Little Reminders for personal affirmations, notes, and scripture.'
+  },
+  {
+    q: 'Does Selah send my schedules, reflections, or notes to any cloud server?',
+    a: 'No. Everything is stored locally on your device inside an isolated SQLite database. Document parsing, OCR, reflections, and reminders execute locally in the desktop app with zero external tracking.'
   },
   {
     q: 'What schedule formats can Selah import?',
