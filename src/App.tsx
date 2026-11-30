@@ -555,7 +555,7 @@ export default function App() {
                       <span style={{ fontSize: 10, textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 700 }}>
                         Pomodoro
                       </span>
-                      <span style={{ fontSize: 26, fontWeight: 800, fontFamily: 'monospace' }}>24:18</span>
+                      <span style={{ fontSize: 26, fontWeight: 700 }}>24:18</span>
                     </div>
                     <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
                       Study block synchronized with header countdown pill

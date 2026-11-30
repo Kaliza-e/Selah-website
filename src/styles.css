@@ -19,12 +19,22 @@
   --radius-md: 16px;
   --radius-lg: 24px;
   --shadow-glow: 0 22px 60px rgba(7, 11, 22, 0.65), 0 0 42px rgba(167, 136, 250, 0.12);
+  --font-sans: "Afacad", sans-serif;
+}
+
+@font-face {
+  font-family: "Afacad";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/Afacad-latin.woff2") format("woff2");
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  font-family: var(--font-sans);
 }
 
 html {
@@ -35,7 +45,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -170,7 +180,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 19px;
   letter-spacing: -0.02em;
   flex-shrink: 0;
@@ -389,7 +399,7 @@ img {
   font-size: clamp(28px, 4.3vw, 50px);
   line-height: 1.1;
   letter-spacing: -0.03em;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .hero-subtitle {
@@ -553,7 +563,7 @@ img {
   font-size: clamp(24px, 3.3vw, 38px);
   line-height: 1.15;
   letter-spacing: -0.025em;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .section-desc {
@@ -710,7 +720,7 @@ img {
   background: linear-gradient(135deg, var(--accent), var(--cyan));
   color: #070b16;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -949,7 +959,7 @@ img {
 .asset-filename {
   font-size: 12px;
   color: var(--text-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-sans);
   word-break: break-all;
 }
 
@@ -1003,7 +1013,7 @@ img {
   border: 1px solid var(--border);
   background: rgba(7, 11, 22, 0.72);
   color: var(--text-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-sans);
   font-size: 11px;
   cursor: pointer;
 }
