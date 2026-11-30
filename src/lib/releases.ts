@@ -69,7 +69,7 @@ export const GITHUB_REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`
 export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`
 export const RELEASE_MANIFEST_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/release-manifest.json`
 
-const CACHE_KEY = 'selah_release_cache_v4'
+const CACHE_KEY = 'selah_release_cache_v5'
 const CACHE_TTL_MS = 60 * 1000
 
 export function compareSemver(a?: string | null, b?: string | null): number {
@@ -89,85 +89,85 @@ export function compareSemver(a?: string | null, b?: string | null): number {
   return 0
 }
 
-const VERIFIED_V036_CHECKSUMS: Record<string, string> = {
-  'Selah-Portable-0.3.6-x64.exe': 'b25d639e0cc3c71208fd7f51fa00d56c10916e68a296a9e2c8cdc40c7fd215cc',
-  'Selah-Setup-0.3.6-x64.exe': '387dd2dc0b477b6d4ef8b66fefddd2c522295b36bad1bae94fcb2289b9363101',
-  'Selah-0.3.6-arm64.dmg': '0930ab57f029e63bf43efeaf3a94c42791d43dae6652374fba5117a4684cb899',
-  'Selah-0.3.6-x64.dmg': '09bc2f960d55cb55e04b29ec0ff43d3e2d3c9339e9ea5960e727c09f1f4fa5ed',
-  'Selah-0.3.6-arm64.zip': '6734be68519ef11f140b5637c648e7e7e2a7a4e93f28b8f1a26188b381898801',
-  'Selah-0.3.6-x64.zip': 'c40ef4fe86b07b822e570640c7e4a04856d1871d49d77eb490776964327f0641',
-  'selah-0.3.6-x86_64.AppImage': '79820ba23245ba9953125ef85b7134b99d5403995219f233fc5aaf948dcacd74',
-  'selah-0.3.6-amd64.deb': '4b3655d2b6e3e014c2153fae80364858fdadce40b3a639d42ad749de33dbf441',
-  'selah-0.3.6-x86_64.rpm': '52a838841c1a626858d8be717a30c231a580bcf729b0fb86b20f4a46b044ba81'
+const VERIFIED_V038_CHECKSUMS: Record<string, string> = {
+  'Selah-Portable-0.3.8-x64.exe': '030faee179a6624f2e14d8ec37c15807e54d3ed7bbfc8939e0d93a325f0e4fef',
+  'Selah-Setup-0.3.8-x64.exe': '3ee2db7543bf64eb1804fd8f1f2ab2511da94ff3b11a7bad619390c15bf32a38',
+  'Selah-0.3.8-arm64.dmg': '6f9b0220d725e0e2d5f878e10b1f63fea7eed33bc29576338a28cb88fd57e397',
+  'Selah-0.3.8-x64.dmg': 'bd03c77319541bfda109876b783478d684c59c260ea0498304620118a5a3c68e',
+  'Selah-0.3.8-arm64.zip': 'efa33c8b468142fcf9c44653c299be720cae1864dededc55f952320dd8c3d7cc',
+  'Selah-0.3.8-x64.zip': 'b2657e19581892b4e0870505db7bdf770167bde2dd24fca10fc849017a1316ce',
+  'selah-0.3.8-x86_64.AppImage': 'ae80e46b4b298f782aff837c002b67dc13e1e64d05a891f6f22a252ccd3bdf91',
+  'selah-0.3.8-amd64.deb': '791b71f1fe12c5b1ecc7472c7e55936b2c37a8f721dddba0d60c4c878d8d18be',
+  'selah-0.3.8-x86_64.rpm': 'b26d37bbd4b07528228a8b00a0819befba3ed908cab19fad928397052995bc75'
 }
 
-const VERIFIED_V036_RAW: GitHubApiRelease = {
-  tag_name: 'v0.3.6',
-  name: 'Selah 0.3.6 — Selah Moments & Unified Schedules',
-  published_at: '2026-11-16T16:00:00Z',
-  html_url: 'https://github.com/Kaliza-e/Selah/releases/tag/v0.3.6',
-  body: 'Introducing Selah Moments: Words for the Soul across 9 encouraging categories, Weekly Reflections with intentional prompts & history, My Little Reminders, and polished schedules layout.',
+const VERIFIED_V038_RAW: GitHubApiRelease = {
+  tag_name: 'v0.3.8',
+  name: 'Selah 0.3.8',
+  published_at: '2026-11-30T18:55:16.392Z',
+  html_url: 'https://github.com/Kaliza-e/Selah/releases/tag/v0.3.8',
+  body: '- feat: use bundled Afacad typography',
   prerelease: false,
   assets: [
     {
-      id: 735258601,
-      name: 'Selah-Setup-0.3.6-x64.exe',
-      size: 105108480,
-      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/Selah-Setup-0.3.6-x64.exe'
-    },
-    {
-      id: 735258602,
-      name: 'Selah-Portable-0.3.6-x64.exe',
-      size: 104780143,
-      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/Selah-Portable-0.3.6-x64.exe'
-    },
-    {
-      id: 735258603,
-      name: 'Selah-0.3.6-arm64.dmg',
-      size: 132970943,
-      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/Selah-0.3.6-arm64.dmg'
-    },
-    {
-      id: 735258604,
-      name: 'Selah-0.3.6-x64.dmg',
-      size: 137554576,
-      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/Selah-0.3.6-x64.dmg'
-    },
-    {
-      id: 735258605,
-      name: 'Selah-0.3.6-arm64.zip',
-      size: 127978629,
-      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/Selah-0.3.6-arm64.zip'
-    },
-    {
-      id: 735258606,
-      name: 'Selah-0.3.6-x64.zip',
-      size: 132605824,
-      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/Selah-0.3.6-x64.zip'
-    },
-    {
-      id: 735258607,
-      name: 'selah-0.3.6-x86_64.AppImage',
-      size: 143231752,
-      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/selah-0.3.6-x86_64.AppImage'
-    },
-    {
-      id: 735258608,
-      name: 'selah-0.3.6-amd64.deb',
-      size: 88521528,
-      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/selah-0.3.6-amd64.deb'
-    },
-    {
-      id: 735258609,
-      name: 'selah-0.3.6-x86_64.rpm',
-      size: 88318317,
-      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/selah-0.3.6-x86_64.rpm'
-    },
-    {
-      id: 735258610,
+      id: 813997011,
       name: 'SHA256SUMS.txt',
       size: 806,
-      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.6/SHA256SUMS.txt'
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.8/SHA256SUMS.txt'
+    },
+    {
+      id: 813997010,
+      name: 'Selah-Setup-0.3.8-x64.exe',
+      size: 105088818,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.8/Selah-Setup-0.3.8-x64.exe'
+    },
+    {
+      id: 813997009,
+      name: 'Selah-Portable-0.3.8-x64.exe',
+      size: 104840211,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.8/Selah-Portable-0.3.8-x64.exe'
+    },
+    {
+      id: 813997013,
+      name: 'Selah-0.3.8-arm64.dmg',
+      size: 133000204,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.8/Selah-0.3.8-arm64.dmg'
+    },
+    {
+      id: 813997014,
+      name: 'Selah-0.3.8-x64.dmg',
+      size: 137638950,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.8/Selah-0.3.8-x64.dmg'
+    },
+    {
+      id: 813997015,
+      name: 'Selah-0.3.8-arm64.zip',
+      size: 128040172,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.8/Selah-0.3.8-arm64.zip'
+    },
+    {
+      id: 813997016,
+      name: 'Selah-0.3.8-x64.zip',
+      size: 132667383,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.8/Selah-0.3.8-x64.zip'
+    },
+    {
+      id: 813997012,
+      name: 'selah-0.3.8-x86_64.AppImage',
+      size: 143296977,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.8/selah-0.3.8-x86_64.AppImage'
+    },
+    {
+      id: 813997005,
+      name: 'selah-0.3.8-amd64.deb',
+      size: 88386204,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.8/selah-0.3.8-amd64.deb'
+    },
+    {
+      id: 813997004,
+      name: 'selah-0.3.8-x86_64.rpm',
+      size: 88396417,
+      browser_download_url: 'https://github.com/Kaliza-e/Selah/releases/download/v0.3.8/selah-0.3.8-x86_64.rpm'
     }
   ]
 }
@@ -541,11 +541,19 @@ export function transformReleasePayload(
 }
 
 export const BASELINE_RELEASE: ReleaseSummary = transformReleasePayload(
-  VERIFIED_V036_RAW,
-  VERIFIED_V036_CHECKSUMS
+  VERIFIED_V038_RAW,
+  VERIFIED_V038_CHECKSUMS
 )
 
 export const BASELINE_HISTORY: PastReleaseItem[] = [
+  {
+    tagName: 'v0.3.8',
+    name: 'Selah 0.3.8',
+    publishedAt: '2026-11-30T18:55:16.392Z',
+    htmlUrl: `${GITHUB_RELEASES_URL}/tag/v0.3.8`,
+    assetCount: 9,
+    prerelease: false
+  },
   {
     tagName: 'v0.3.6',
     name: 'Selah 0.3.6 — Selah Moments & Unified Schedules',
