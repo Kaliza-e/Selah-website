@@ -40,8 +40,49 @@ export interface PastReleaseItem {
 export interface ReleasesFetchResult {
   latest: ReleaseSummary | null
   history: PastReleaseItem[]
+  allReleases: ReleaseSummary[]
   fetchedAt: number
   fromCache: boolean
+}
+
+export interface ParsedReleaseNotes {
+  features: string[]
+  improvements: string[]
+  fixes: string[]
+  general: string[]
+}
+
+export function isValidReleaseDownloadUrl(url: string | null | undefined): boolean {
+  if (!url || typeof url !== 'string') return false
+  try {
+    const parsed = new URL(url)
+    return parsed.protocol === 'https:' && parsed.pathname.length > 1
+  } catch {
+    return false
+  }
+}
+
+export function parseReleaseNotesSections(body: string): ParsedReleaseNotes {
+  const result: ParsedReleaseNotes = { features: [], improvements: [], fixes: [], general: [] }
+  if (!body || !body.trim()) return result
+  const lines = body
+    .split(/\r?\n/)
+    .map(l => l.replace(/^[-*•]\s*/, '').trim())
+    .filter(Boolean)
+
+  for (const line of lines) {
+    if (/^#+\s*/.test(line)) continue
+    if (/^(feat|feature|new|add|introducing)/i.test(line)) {
+      result.features.push(line.replace(/^(feat|feature)(\([^)]*\))?:\s*/i, ''))
+    } else if (/^(fix|bug|repair|resolve)/i.test(line)) {
+      result.fixes.push(line.replace(/^(fix|bug)(\([^)]*\))?:\s*/i, ''))
+    } else if (/^(perf|refactor|style|improve|update|chore)/i.test(line)) {
+      result.improvements.push(line.replace(/^(perf|refactor|style|improve|update|chore)(\([^)]*\))?:\s*/i, ''))
+    } else {
+      result.general.push(line)
+    }
+  }
+  return result
 }
 
 export interface GitHubApiAsset {
@@ -545,6 +586,11 @@ export const BASELINE_RELEASE: ReleaseSummary = transformReleasePayload(
   VERIFIED_V038_CHECKSUMS
 )
 
+export const BASELINE_RELEASES: ReleaseSummary[] = [
+  BASELINE_RELEASE,
+  transformReleasePayload(VERIFIED_V034_RAW, VERIFIED_V034_CHECKSUMS)
+]
+
 export const BASELINE_HISTORY: PastReleaseItem[] = [
   {
     tagName: 'v0.3.8',
@@ -690,6 +736,13 @@ export async function fetchReleasesData(
 
   const latest = latestRaw ? transformReleasePayload(latestRaw, checksumMap) : null
   const historySource = published.length > 0 ? published : manifestLatest ? [manifestLatest] : []
+  const allReleases: ReleaseSummary[] = historySource.map(item => {
+    const itemSums =
+      item.tag_name === latestRaw?.tag_name
+        ? checksumMap
+        : item.sha256sums || {}
+    return transformReleasePayload(item, itemSums)
+  })
   const history: PastReleaseItem[] = historySource.map(item => ({
     tagName: item.tag_name || 'Release',
     name: item.name || item.tag_name || 'Release',
@@ -702,6 +755,7 @@ export async function fetchReleasesData(
   const result: ReleasesFetchResult = {
     latest,
     history,
+    allReleases,
     fetchedAt: Date.now(),
     fromCache: false
   }

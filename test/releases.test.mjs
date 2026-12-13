@@ -2,13 +2,18 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   BASELINE_RELEASE,
+  BASELINE_RELEASES,
   compareSemver,
   detectVisitorOS,
+  isValidReleaseDownloadUrl,
+  parseReleaseNotesSections,
   parseSha256Sums,
   classifyReleaseAsset,
   transformReleasePayload,
   pickPrimaryAssetForOS
 } from '../src/lib/releases.ts'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 test('detectVisitorOS identifies Windows, macOS, Linux and excludes Android', () => {
   assert.equal(detectVisitorOS('Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 'Win32'), 'windows')
@@ -190,4 +195,33 @@ test('compareSemver orders semantic version tags accurately', () => {
   assert.ok(compareSemver('v0.4.0', 'v0.3.9') > 0)
   assert.equal(compareSemver('v0.3.2', '0.3.2'), 0)
   assert.ok(compareSemver('v0.3.2', 'v0.3.3') < 0)
+})
+
+test('isValidReleaseDownloadUrl enforces HTTPS and rejects invalid URLs', () => {
+  assert.equal(isValidReleaseDownloadUrl('https://github.com/Kaliza-e/Selah/releases/download/v0.3.8/Selah-Setup-0.3.8-x64.exe'), true)
+  assert.equal(isValidReleaseDownloadUrl('http://insecure.example.com/file.exe'), false)
+  assert.equal(isValidReleaseDownloadUrl('javascript:alert(1)'), false)
+  assert.equal(isValidReleaseDownloadUrl(''), false)
+})
+
+test('parseReleaseNotesSections categorizes features, fixes, and improvements cleanly', () => {
+  const parsed = parseReleaseNotesSections([
+    '- feat: add My Day suggestions',
+    '- fix: prevent completed tasks from firing reminders',
+    '- perf: optimize SQLite queries',
+    '- General release note'
+  ].join('\n'))
+  assert.equal(parsed.features.length, 1)
+  assert.equal(parsed.fixes.length, 1)
+  assert.equal(parsed.improvements.length, 1)
+  assert.equal(parsed.general.length, 1)
+})
+
+test('BASELINE_RELEASES includes chronological verified releases and vercel.json allows GitHub API + SPA rewrites', () => {
+  assert.ok(BASELINE_RELEASES.length >= 2)
+  const vercelCfg = JSON.parse(readFileSync(resolve('vercel.json'), 'utf8'))
+  assert.ok(Array.isArray(vercelCfg.rewrites) && vercelCfg.rewrites.length > 0)
+  const cspHeader = vercelCfg.headers[0].headers.find(h => h.key === 'Content-Security-Policy')
+  assert.ok(cspHeader.value.includes('https://api.github.com'))
+  assert.ok(cspHeader.value.includes('https://raw.githubusercontent.com'))
 })
